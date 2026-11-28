@@ -2,6 +2,11 @@
 window.Lynx = window.Lynx || {};
 Lynx.GAME_TABLE_DATES = {
  "games": {
+  "beats": {
+   "files": 1,
+   "loc": 505,
+   "updated": null
+  },
   "blockquest": {
    "files": 6,
    "loc": 6156,

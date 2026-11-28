@@ -478,6 +478,7 @@ window.addEventListener("DOMContentLoaded", () => {
     lightwall: ["game_lightwall.js"],
     inkblot: ["game_inkblot.js"],
     golf: ["game_golf.js"],
+    beats: ["game_beats.js"],
     gems: ["game_gems.js"],
     wisps: ["game_wisps.js"],
     chips: ["game_chips.js"],

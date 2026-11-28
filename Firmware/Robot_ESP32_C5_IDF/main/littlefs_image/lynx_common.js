@@ -551,6 +551,24 @@ window.Lynx = window.Lynx || {};
       boards: [{ key: "chips", title: "Chip Foundry", better: "higher", format: "points" }],
     },
     {
+      id: "beats",
+      released: "2026-11-28",
+      kind: "game",
+      name: "Beat Blocks",
+      icon: "\u{1F941}",
+      blurb:
+        "A step sequencer on your floor, played with the tagged cubes. A grid of eight steps (left to right) and eight notes (away from the robot, up the scale) appears in front of the robot, and a playhead sweeps across it: every cube in its column sounds. " +
+        "The tag is the instrument: 0 kick, 1 clap, 2 hi-hat, 3 bass, 4 marimba, 5 bell (drums: any row); a cube stacked on another plays an octave higher. " +
+        "The puzzles: listen to a riff and rebuild it with the cubes -- your loop plays all the time, FIRE checks it and tells you for each instrument whether it's right, earlier or later, higher or lower. " +
+        "Fewer checks, more stars. Eight riffs, and a free jam. Needs internet once (the tag detector). Tags to print: /tags.html",
+      settings: [
+        { key: "bpm", label: "Tempo", type: "number", unit: "BPM", def: 100, min: 60, max: 160, step: 5 },
+        { key: "cellCm", label: "Grid scale: one cell (a cube fits in one)", type: "number", unit: "cm", def: 5, min: 4, max: 8, step: 0.5 },
+        { key: "feedback", label: "After a check", type: "select", def: "arrows", options: [["arrows", "Which way to move each cube"], ["marks", "Only right or not (harder)"]] },
+      ],
+      boards: [{ key: "beats", title: "Beat Blocks", better: "higher", format: "points" }],
+    },
+    {
       id: "wisps",
       released: "2026-11-10",
       kind: "game",
@@ -1027,6 +1045,47 @@ window.Lynx = window.Lynx || {};
       EFFECTS[name](audio.currentTime + 0.01);
     } catch (e) {
       // ignore -- a missed sound effect isn't worth breaking a game loop over
+    }
+  };
+
+  // A musical note (Beat Blocks): an instrument at a pitch, `when` s from now
+  // (0: right away), vel 0..1 (an accent louder). Instruments: "kick", "clap",
+  // "hat" (freq: its tone, a little), "bass", "marimba", "bell".
+  sfx.note = (kind, freq, when = 0, vel = 1) => {
+    if (!audio || sfx.volume <= 0) return;
+    const t = audio.currentTime + 0.01 + Math.max(0, when);
+    const v = Math.max(0.05, Math.min(1, vel));
+    try {
+      switch (kind) {
+        case "kick":
+          tone(t, "sine", 150 * (freq / 65.41 || 1), 42, 0.28, 0.9 * v);
+          noise(t, 0.02, "lowpass", 1800, 0.7, 0.25 * v);
+          break;
+        case "clap":
+          [0, 0.012, 0.026].forEach((d) => noise(t + d, 0.05, "bandpass", 1500, 1.1, 0.4 * v));
+          noise(t + 0.03, 0.16, "bandpass", 1300, 0.9, 0.35 * v, 900);
+          break;
+        case "hat":
+          noise(t, v > 0.8 ? 0.16 : 0.055, "highpass", 7000, 0.8, 0.32 * v);
+          break;
+        case "bass":
+          tone(t, "triangle", freq, null, 0.34, 0.55 * v);
+          tone(t, "square", freq, null, 0.12, 0.07 * v);
+          break;
+        case "marimba":
+          tone(t, "sine", freq, null, 0.36, 0.42 * v);
+          tone(t, "sine", freq * 3.98, null, 0.05, 0.1 * v);
+          break;
+        case "bell":
+          tone(t, "sine", freq, null, 0.9, 0.3 * v);
+          tone(t, "sine", freq * 2.76, null, 0.45, 0.09 * v);
+          tone(t, "sine", freq * 5.4, null, 0.18, 0.05 * v);
+          break;
+        default:
+          break;
+      }
+    } catch (e) {
+      // (a missed note isn't worth breaking a game loop over)
     }
   };
 

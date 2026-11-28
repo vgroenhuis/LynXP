@@ -271,6 +271,15 @@
       winlose: ["No way to lose: the logic analyzer shows output against WANT", "Niet te verliezen: de logische analyzer toont de uitgang naast WANT"], scoring: ["1-3 stars (fewest transistors)", "1-3 sterren (minste transistors)"], space: ["About 0.6 x 0.5 m", "Ongeveer 0,6 x 0,5 m"], fight: NO, weapons: DASH, enemies: DASH,
       engine: ENG_3D, style: ["Die-photo textures (standard cells), gold pads, bond wires, black DIP packages, glowing electrons", "Chipfototexturen (standaardcellen), gouden pads, bonddraadjes, zwarte DIP-behuizingen, gloeiende elektronen"], detail: 3, detailNote: ["Textures setting; logic analyzer overlay", "Textuurinstelling; logische analyzer als overlay"], net: ["Tag detector", "Tagherkenning"],
     },
+    beats: {
+      genre: ["Music puzzle (step sequencer, ear training)", "Muziekpuzzel (stappensequencer, gehoortraining)"], players: "1", view: FIRST,
+      role: ["Eyes over the grid; FIRE checks your loop against the riff", "Ogen boven het rooster; VUUR vergelijkt je loop met de riff"],
+      drive: STICK_CAM, camera: CAM_STICK, jump: NO, fire: ["Check: the riff, then your loop, then a verdict per instrument", "Controleren: de riff, dan je loop, dan een oordeel per instrument"],
+      tagRole: ["Each cube is an instrument: 0 kick, 1 clap, 2 hi-hat, 3 bass, 4 marimba, 5 bell (tag % 6); its column is the step, its row the note; stacked: an octave up", "Elke kubus is een instrument: 0 basdrum, 1 klap, 2 hi-hat, 3 bas, 4 marimba, 5 bel (tag % 6); de kolom is de stap, de rij de noot; gestapeld: een octaaf hoger"],
+      tagIds: ["0-5 (any: tag % 6)", "0-5 (alle: tag % 6)"], levelsN: 9, levels: ["8 riffs (2 to 6 cubes) and a free jam", "8 riffs (2 tot 6 kubussen) en een vrije jam"],
+      winlose: ["No way to lose", "Niet te verliezen"], scoring: ["1-3 stars (fewest checks)", "1-3 sterren (minste controles)"], space: ["About 0.4 x 0.5 m", "Ongeveer 0,4 x 0,5 m"], fight: NO, weapons: DASH, enemies: DASH,
+      engine: ENG_3D, style: ["A glowing grid with a sweeping playhead; synthesized drums, bass, marimba and bell (WebAudio)", "Een gloeiend rooster met een lopende afspeelkop; gesynthetiseerde drums, bas, marimba en bel (WebAudio)"], detail: 2, detailNote: ["Flat floor quads, cube outlines, note rings", "Platte vloervlakken, kubusomtrekken, nootringen"], net: ["Tag detector", "Tagherkenning"],
+    },
     wisps: {
       genre: ["Puzzle (guiding)", "Puzzel (leiden)"], players: "1", view: FIRST,
       role: ["Eyes and a bell (FIRE); the robot weighs down plates", "Ogen en een bel (FIRE); de robot drukt platen omlaag"],
