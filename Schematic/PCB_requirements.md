@@ -30,9 +30,9 @@ committing to the layout.
 | nOOds LED, buttons, power switch | Loose wires | Connectors / on-board parts |
 | Headlights | — | Two headlight outputs with connectors (new, see §11.1) |
 | Microphone, speaker | — | **Optional, very low priority**: on-board I²S microphone and speaker amplifier (new, see §11.2); better done on the camera's ESP32-S3 |
-| Dynamixel XL430 smart servos | — | **Wish**: Dynamixel TTL port with its own adjustable supply, level shifter and half-duplex converter (new, see §11.3) |
+| Dynamixel XL430 / Feetech ST3215 smart servos | — | **Wish**: smart-servo TTL port with its own adjustable supply, level shifter and half-duplex converter; Dynamixel (JST EH) and ST3215 (Molex 5264) connectors (new, see §11.3) |
 
-Stays off-board: powerbank, motors, servos (including optional Dynamixel smart servos), XIAO ESP32-S3 Sense camera, nOOds LED, headlights, optional speaker/mic.
+Stays off-board: powerbank, motors, servos (including optional Dynamixel / ST3215 smart servos), XIAO ESP32-S3 Sense camera, nOOds LED, headlights, optional speaker/mic.
 
 ---
 
@@ -108,7 +108,7 @@ re-inserting the cable works; switching the load does not.
 | **5 V** logic | Buck from V_BUS | 3 A | Camera, nOOds, exposed |
 | **V_SERVO** (5 V default) | Separate buck from V_BUS | 3 A | 8 servo headers |
 | **3.3 V** | Regulator from 5 V | 1 A | ESP32-C5, MCP23017, PCA9685, INA260, HUSB238 I/O, encoders |
-| **V_DXL** (wish, §11.3) | Adjustable converter from V_BUS | 3 A | Dynamixel XL430 smart servos only; 6.5 V to at least 12 V, default 11.1 V |
+| **V_DXL** (wish, §11.3) | Adjustable converter from V_BUS | 3 A | Smart servos only (Dynamixel XL430, Feetech ST3215); 6.5 V to at least 12 V, default 11.1 V |
 
 - Net names: **VBUS_PD** = raw VBUS pin of the POWER connector; **VBUS_PROG** = raw VBUS pin of
   the PROG connector; **V_BUS** = main rail (VBUS_PD after load switch and INA260). Bare
@@ -428,10 +428,11 @@ the four GPIOs reserved for them earlier now carry the camera SPI link, §10):
 - Decouple the amplifier supply well (≥ 10 µF + 100 nF close to the chip) and route the speaker
   output as a short differential pair away from the microphone and the antenna cable.
 
-### 11.3 Dynamixel XL430 smart servo port (wish)
+### 11.3 Smart servo port: Dynamixel XL430 and Feetech ST3215 (wish)
 
-Wish (**should**): a port for **Dynamixel XL430** smart servos (e.g. XL430-W250), for add-on arms,
-grippers or pan/tilt heads with position feedback. It is a separate bus with its own supply, so
+Wish (**should**): a port for smart serial bus servos, **Dynamixel XL430** (e.g. XL430-W250) or
+**Feetech / Waveshare ST3215** (one type at a time), for add-on arms, grippers or pan/tilt heads
+with position feedback. It is a separate bus with its own supply, so
 it is independent of the PCA9685 servo headers (§6). If the PCB gets too crowded, this is the first
 function to drop; the rest of the design must not depend on it.
 
@@ -441,6 +442,27 @@ function to drop; the rest of the design must not depend on it.
   the cable)*. Pin order **1 GND, 2 VDD (V_DXL), 3 DATA**, marked on the silkscreen together with
   the voltage setting, e.g. "DXL (set 11.1 V)". A vertical socket is a vertical connector: keep it
   outside the Ø 70 mm zone of §12.2.
+- **Feetech / Waveshare ST3215 connector**: **should** also be fitted: at least **one 3-pin
+  socket** (two in parallel preferred, for daisy chaining) for the **ST3215** serial bus servo, whose
+  cable uses a **Molex 5264** housing (2.50 mm pitch, 3 circuits, e.g. 50-37-5033). Use the
+  mating Molex PCB header: straight **5267** (e.g. 22-03-5035) or right-angle **5268** (e.g.
+  22-05-7035) *(verify the part numbers and the header orientation against the servo's cable)*.
+  Pin order per the ST3215 datasheet, usually **GND, VCC (V_DXL), DATA** *(verify against the
+  datasheet and an actual cable before the layout)*, marked on the silkscreen, e.g. "ST3215 (set 12 V)".
+  As with the Dynamixel sockets, a vertical header stays outside the Ø 70 mm zone of §12.2.
+  - **Pins shared with the XL430 connectors**: only one servo type is used at a time, so the
+    ST3215 sockets are simply wired in parallel with the Dynamixel sockets, on the same three
+    nets (GND, V_DXL, DATA), behind the same level shifter and half-duplex converter: the ST3215
+    is a half-duplex TTL serial bus servo like the XL430. No extra GPIOs, converter or switching
+    are needed. The firmware selects the protocol (Feetech SCS/STS or Dynamixel Protocol 2.0).
+  - Supply: the ST3215 comes in a **12 V version** (about 6 to 12.6 V, nominal 12 V) and a
+    **7.4 V version** *(verify which one is used, and the limits, in its datasheet)*; the V_DXL range of
+    6.5 to 12 V covers both, and the silkscreen states the set voltage. Its stall current is
+    higher than the XL430's (about **2.7 A at 12 V** *(verify)*): one stalled ST3215 already uses
+    most of the 3 A rating and of the powerbank's budget (§2.4), which the firmware must limit
+    (torque and current limits in the servo's registers).
+  - Baud rate: the ST3215 defaults to **1 Mbit/s**, so the level shifter and converter must
+    handle at least 1 Mbit/s (already required below).
 - **Dedicated supply V_DXL**: the servos run at 6.5 to 12 V (nominal 11.1 V) *(verify)*, which
   is neither V_SERVO (5 V) nor necessarily V_BUS, so a separate converter is needed:
   - **Adjustable** output, range at least **6.5 V to 12 V**, default **11.1 V**; set with a
@@ -462,12 +484,12 @@ function to drop; the rest of the design must not depend on it.
     exposed-power headers of §3.1, so it cannot be plugged into a logic device by mistake.
     **Should**: a voltage divider from V_DXL to a spare ADC input so firmware can read the actual
     voltage.
-- **Level shifter**: between the ESP32-C5 (3.3 V) and the Dynamixel data line, whose logic level
-  must be taken from the XL430 datasheet *(verify; the bus is 3.3 V TTL on the X series, in which
-  case a shifter only buffers and protects, but any level the servo needs must be supported)*.
+- **Level shifter**: between the ESP32-C5 (3.3 V) and the servo data line (DATA), whose logic level
+  must be taken from the XL430 and ST3215 datasheets *(verify; the bus is 3.3 V TTL on the X series,
+  in which case a shifter only buffers and protects, but any level either servo needs must be supported)*.
   Fast enough for **at least 1 Mbit/s** (the servo defaults to 57,600 baud and goes up to
   4.5 Mbit/s).
-- **Full-duplex to half-duplex converter**: the Dynamixel bus is a single-wire, half-duplex
+- **Full-duplex to half-duplex converter**: the servo bus (Dynamixel and ST3215 alike) is a single-wire, half-duplex
   asynchronous serial bus (DATA), whereas the ESP32 UART has separate TX and RX. Implement with a
   pair of tri-state buffers (e.g. 74LVC2G241, or two 74LVC1G125): the TX buffer drives DATA only
   while DIR is high, the RX buffer listens while DIR is low, with a pull-up on DATA as in the
@@ -482,7 +504,7 @@ function to drop; the rest of the design must not depend on it.
   mapping UART TX and RX to the same pin in open-drain mode, which reduces the converter to the
   level shifter plus pull-up *(verify in the ESP32-C5 reference manual that this works at the
   required baud rates)*.
-- Firmware: Dynamixel Protocol 2.0 driver, scan for IDs, V_DXL enable and voltage readback (see §14).
+- Firmware: Dynamixel Protocol 2.0 driver and Feetech SCS/STS driver (ST3215), scan for IDs, V_DXL enable and voltage readback (see §14).
 
 ---
 
@@ -593,4 +615,4 @@ PCA9685 driver for servos, headlights and nOOds (OE via MCP23017), MCP23017 driv
 DIP switch/buttons/LEDs, headlights, (very low priority) I²S microphone and speaker, ADC driver for the analog inputs, screen selection with the
 potentiometer (replaces the QR button), motor direction changes over I²C (only on reversal; PWM stays on LEDC), PD voltage
 handling at 12 V instead of 9 V (motor PWM limits), board detection at startup (§12.1) with
-the breadboard or PCB pin map selected accordingly, a Dynamixel Protocol 2.0 driver with V_DXL control if the port of §11.3 is included, and any pin reassignments.
+the breadboard or PCB pin map selected accordingly, a Dynamixel Protocol 2.0 driver and a Feetech SCS/STS driver (ST3215) with V_DXL control if the port of §11.3 is included, and any pin reassignments.
