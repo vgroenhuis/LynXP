@@ -280,6 +280,15 @@
       winlose: ["No way to lose", "Niet te verliezen"], scoring: ["1-3 stars (fewest checks)", "1-3 sterren (minste controles)"], space: ["About 0.4 x 0.5 m", "Ongeveer 0,4 x 0,5 m"], fight: NO, weapons: DASH, enemies: DASH,
       engine: ENG_3D, style: ["A glowing grid with a sweeping playhead; synthesized drums, bass, marimba and bell (WebAudio)", "Een gloeiend rooster met een lopende afspeelkop; gesynthetiseerde drums, bas, marimba en bel (WebAudio)"], detail: 2, detailNote: ["Flat floor quads, cube outlines, note rings", "Platte vloervlakken, kubusomtrekken, nootringen"], net: ["Tag detector", "Tagherkenning"],
     },
+    sling: {
+      genre: ["Puzzle (gravity, physics)", "Puzzel (zwaartekracht, natuurkunde)"], players: "1", view: FIRST,
+      role: ["Eyes over the field; FIRE launches the probe", "Ogen boven het veld; VUUR lanceert de sonde"],
+      drive: STICK_CAM, camera: CAM_STICK, jump: NO, fire: ["Launch (during a flight: skip to its end)", "Lanceren (tijdens een vlucht: naar het einde)"],
+      tagRole: ["Each cube is a body: 0 Moon, 1 Planet, 2 Gas giant (pull), 3 Repeller (push), 4 / 5 a wormhole pair (tag % 6); stacked: masses add up", "Elke kubus is een hemellichaam: 0 Maan, 1 Planeet, 2 Gasreus (trekken), 3 Afstoter (duwt), 4 / 5 een paar wormgaten (tag % 6); gestapeld: de massa's tellen op"],
+      tagIds: ["0-5 (any: tag % 6)", "0-5 (alle: tag % 6)"], levelsN: 10, levels: ["10 levels (1 to 6 cubes)", "10 levels (1 tot 6 kubussen)"],
+      winlose: ["No way to lose: launch again", "Niet te verliezen: lanceer opnieuw"], scoring: ["1-3 stars (dock, all the dust, within par)", "1-3 sterren (aangemeerd, al het stof, binnen par)"], space: ["About 0.5 x 0.6 m", "Ongeveer 0,5 x 0,6 m"], fight: NO, weapons: DASH, enemies: DASH,
+      engine: ENG_3D, style: ["A starfield on the floor; lit planets float over the cubes, gravity rings, swirling wormholes, a dotted flight preview", "Een sterrenveld op de vloer; belichte planeten zweven boven de kubussen, zwaartekrachtringen, draaiende wormgaten, een gestippelde vluchtvoorspelling"], detail: 2, detailNote: ["Floor circles and glows, shaded spheres", "Vloercirkels en gloed, gearceerde bollen"], net: ["Tag detector", "Tagherkenning"],
+    },
     wisps: {
       genre: ["Puzzle (guiding)", "Puzzel (leiden)"], players: "1", view: FIRST,
       role: ["Eyes and a bell (FIRE); the robot weighs down plates", "Ogen en een bel (FIRE); de robot drukt platen omlaag"],

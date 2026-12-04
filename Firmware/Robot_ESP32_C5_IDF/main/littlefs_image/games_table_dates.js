@@ -143,6 +143,11 @@ Lynx.GAME_TABLE_DATES = {
    "loc": 485,
    "updated": "2026-11-08"
   },
+  "sling": {
+   "files": 2,
+   "loc": 764,
+   "updated": null
+  },
   "sonar": {
    "files": 1,
    "loc": 276,

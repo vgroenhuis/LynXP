@@ -569,6 +569,23 @@ window.Lynx = window.Lynx || {};
       boards: [{ key: "beats", title: "Beat Blocks", better: "higher", format: "points" }],
     },
     {
+      id: "sling",
+      released: "2026-12-04",
+      kind: "game",
+      name: "Star Sling",
+      icon: "\u{1F680}",
+      blurb:
+        "A gravity puzzle on your floor, played with the tagged cubes. A patch of space appears in front of the robot: a launcher, a dock, stardust -- and in later levels suns and rocks. " +
+        "The launcher is bolted down, so the probe flies where gravity takes it, and the gravity is yours: every cube is a body. 0 Moon, 1 Planet, 2 Gas giant (each pulls harder), 3 Repeller (pushes), 4 and 5 a pair of wormholes (in at one, out at the other); cubes stacked add up their mass. " +
+        "Set the cubes down, watch the start of the flight in the preview, FIRE launches: the probe docks, crashes or drifts off. Stars for docking, for all the dust on the way and for doing it within par. Ten levels. Needs internet once (the tag detector). Tags to print: /tags.html",
+      settings: [
+        { key: "preview", label: "Flight preview while you place the cubes", type: "select", def: "short", options: [["short", "The first second"], ["long", "The first three seconds (easier)"], ["full", "All of it (easiest)"], ["off", "None (hardest)"]] },
+        { key: "cellCm", label: "Field scale: one cell (a cube fits in one; the field is 10 x 12 cells)", type: "number", unit: "cm", def: 5, min: 4, max: 8, step: 0.5 },
+        { key: "speed", label: "Flight speed", type: "number", unit: "x", def: 1, min: 0.5, max: 3, step: 0.25 },
+      ],
+      boards: [{ key: "sling", title: "Star Sling", better: "higher", format: "points" }],
+    },
+    {
       id: "wisps",
       released: "2026-11-10",
       kind: "game",
