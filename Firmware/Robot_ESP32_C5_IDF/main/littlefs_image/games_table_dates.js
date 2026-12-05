@@ -62,6 +62,11 @@ Lynx.GAME_TABLE_DATES = {
    "loc": 186,
    "updated": "2026-11-08"
   },
+  "firebreak": {
+   "files": 2,
+   "loc": 970,
+   "updated": null
+  },
   "gems": {
    "files": 1,
    "loc": 2141,

@@ -586,6 +586,21 @@ window.Lynx = window.Lynx || {};
       boards: [{ key: "sling", title: "Star Sling", better: "higher", format: "points" }],
     },
     {
+      id: "firebreak",
+      released: "2026-12-05",
+      kind: "game",
+      name: "Firebreak",
+      icon: "\u{1F525}",
+      blurb:
+        "A wildfire strategy game on your floor, played with the tagged cubes. A patch of country appears in front of the robot: grass, forest, lakes, a village -- and a fire starting. The wind will drive it; the cubes are the firefighters' kit: 0 and 4 Bulldozers (a pair digs a firebreak from one to the other), 1 and 5 Water towers (soaked ground won't burn), 2 the Fire crew (puts out the flames next to it: move it while the fire burns) and 3 a Torch (a backfire that creeps into the wind and burns the fuel away first). Set the cubes down -- their work shows on the map -- and FIRE lets the fire loose; in later levels FIRE drops the robot's water where the camera looks. Stars for saving the village and the forest. Eight levels. Needs internet once (the tag detector). Tags to print: /tags.html",
+      settings: [
+        { key: "forecast", label: "Forecast: show where the fire will go while you place the cubes", type: "select", def: "off", options: [["off", "Off (find out)"], ["on", "On (easier)"]] },
+        { key: "cellCm", label: "Map scale: one cell (a cube fits in one; the map is 10 x 12 cells)", type: "number", unit: "cm", def: 5, min: 4, max: 8, step: 0.5 },
+        { key: "speed", label: "Fire speed", type: "number", unit: "x", def: 1, min: 0.5, max: 3, step: 0.25 },
+      ],
+      boards: [{ key: "firebreak", title: "Firebreak", better: "higher", format: "points" }],
+    },
+    {
       id: "wisps",
       released: "2026-11-10",
       kind: "game",

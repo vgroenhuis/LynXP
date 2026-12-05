@@ -480,6 +480,7 @@ window.addEventListener("DOMContentLoaded", () => {
     golf: ["game_golf.js"],
     beats: ["game_beats.js"],
     sling: ["sling_core.js", "game_sling.js"],
+    firebreak: ["firebreak_core.js", "game_firebreak.js"],
     gems: ["game_gems.js"],
     wisps: ["game_wisps.js"],
     chips: ["game_chips.js"],

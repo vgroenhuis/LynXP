@@ -289,6 +289,15 @@
       winlose: ["No way to lose: launch again", "Niet te verliezen: lanceer opnieuw"], scoring: ["1-3 stars (dock, all the dust, within par)", "1-3 sterren (aangemeerd, al het stof, binnen par)"], space: ["About 0.5 x 0.6 m", "Ongeveer 0,5 x 0,6 m"], fight: NO, weapons: DASH, enemies: DASH,
       engine: ENG_3D, style: ["A starfield on the floor; lit planets float over the cubes, gravity rings, swirling wormholes, a dotted flight preview", "Een sterrenveld op de vloer; belichte planeten zweven boven de kubussen, zwaartekrachtringen, draaiende wormgaten, een gestippelde vluchtvoorspelling"], detail: 2, detailNote: ["Floor circles and glows, shaded spheres", "Vloercirkels en gloed, gearceerde bollen"], net: ["Tag detector", "Tagherkenning"],
     },
+    firebreak: {
+      genre: ["Strategy (wildfire containment)", "Strategie (bosbrand indammen)"], players: "1", view: FIRST,
+      role: ["Eyes over the map; FIRE starts the fire, then drops the robot's water where the camera looks", "Ogen boven de kaart; VUUR start de brand en laat daarna het water van de robot vallen waar de camera kijkt"],
+      drive: STICK_CAM, camera: CAM_STICK, jump: NO, fire: ["Start the fire; during it: a water drop (later levels)", "De brand starten; tijdens de brand: water laten vallen (latere levels)"],
+      tagRole: ["Firefighting kit: 0 / 4 Bulldozers (a pair digs a firebreak between them), 1 / 5 Water towers (soak the ground), 2 Fire crew (puts out flames next to it, moved live), 3 Torch (a backfire); stacked: reaches further", "Brandweermateriaal: 0 / 4 bulldozers (een paar graaft een brandgang ertussen), 1 / 5 watertorens (maken de grond nat), 2 brandweerploeg (blust vlammen ernaast, live te verplaatsen), 3 fakkel (een tegenvuur); gestapeld: groter bereik"],
+      tagIds: ["0-5 (any: tag % 6)", "0-5 (alle: tag % 6)"], levelsN: 8, levels: ["8 levels (1 to 6 cubes; wind shifts, gales with flying embers)", "8 levels (1 tot 6 kubussen; draaiende wind, storm met rondvliegende vonken)"],
+      winlose: ["Too few houses left standing: try again", "Te weinig huizen overeind: probeer opnieuw"], scoring: ["1-3 stars (enough houses, all houses, enough forest)", "1-3 sterren (genoeg huizen, alle huizen, genoeg bos)"], space: ["About 0.5 x 0.6 m", "Ongeveer 0,5 x 0,6 m"], fight: NO, weapons: DASH, enemies: ["The fire", "Het vuur"],
+      engine: ENG_3D, style: ["A map of grass, forest, lakes and a village on the floor; flickering flames, trees and houses standing up, steam puffs, a wind arrow", "Een kaart met gras, bos, meren en een dorp op de vloer; flakkerende vlammen, bomen en huizen die rechtop staan, stoomwolkjes, een windpijl"], detail: 2, detailNote: ["Flat floor cells, glows, emoji sprites", "Platte vloercellen, gloed, emoji-sprites"], net: ["Tag detector", "Tagherkenning"],
+    },
     wisps: {
       genre: ["Puzzle (guiding)", "Puzzel (leiden)"], players: "1", view: FIRST,
       role: ["Eyes and a bell (FIRE); the robot weighs down plates", "Ogen en een bel (FIRE); de robot drukt platen omlaag"],
