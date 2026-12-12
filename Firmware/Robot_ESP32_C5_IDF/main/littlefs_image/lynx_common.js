@@ -601,6 +601,19 @@ window.Lynx = window.Lynx || {};
       boards: [{ key: "firebreak", title: "Firebreak", better: "higher", format: "points" }],
     },
     {
+      id: "rover",
+      released: "2026-12-12",
+      kind: "game",
+      name: "Rover Route",
+      icon: "\u{1F699}",
+      blurb:
+        "The robot drives itself -- your tagged cubes are its road signs. A course appears on the floor in front of the robot: a garage, crystals, pits, sentry drones, and in some levels bugs. Press FIRE and the robot is the rover: it drives off on its own, straight ahead, and does what each cube in its way says: 0 Left, 1 Right, 2 Wait (then round it), 3 U-turn, 4 Orbit (once round it), 5 Arrow. Their orientation counts: a turn lines the rover up with the cube's sides, so a cube set at a slant turns it less than a quarter -- and a directional cube's arrow sends it off at any angle. The route shows on the floor while you place the cubes. In the bug levels you aim the camera while the rover drives and FIRE zaps them; on Bug Patrol it circles a cube on guard duty. After each run the robot drives back to the start by itself. Ten levels; needs ~1.2 x 0.9 m of floor. Needs internet once (the tag detector). Tags to print: /tags.html",
+      settings: [
+        { key: "preview", label: "Route preview while placing the cubes", type: "select", def: "next", options: [["full", "All of it (easier)"], ["next", "Up to the first sign"], ["off", "Off (find out)"]] },
+      ],
+      boards: [{ key: "rover", title: "Rover Route", better: "higher", format: "points" }],
+    },
+    {
       id: "wisps",
       released: "2026-11-10",
       kind: "game",

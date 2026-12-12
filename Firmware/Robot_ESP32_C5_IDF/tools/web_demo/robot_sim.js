@@ -110,7 +110,15 @@
       const dx = d.x - R.x;
       const dy = d.y - R.y;
       const dist = Math.hypot(dx, dy);
-      if (dist >= 0.03) {
+      if (dist < 0.03 && d.forceHeading && typeof d.heading === "number") {
+        // arrived, with a heading to turn to (GOTO_HEADING_ROTATE_KP 1, at most 0.4 of the top speed, within 3 deg)
+        const err = wrap(d.heading - R.theta);
+        if (Math.abs(err) > (3 * Math.PI) / 180) {
+          const rot = clamp(err, -0.4, 0.4);
+          tl = -rot;
+          tr = rot;
+        }
+      } else if (dist >= 0.03) {
         const k = clamp(dist * PARAMS.gotoSpeedGain, 0, 1);
         const wx = (dx / dist) * k;
         const wy = (dy / dist) * k;
@@ -181,7 +189,7 @@
         R.driveAt = now;
         break;
       case "goto":
-        R.drive = { kind: "goto", x: n(msg.x), y: n(msg.y) };
+        R.drive = { kind: "goto", x: n(msg.x), y: n(msg.y), heading: typeof msg.heading === "number" ? msg.heading : null, forceHeading: !!msg.forceHeading };
         R.driveAt = now;
         break;
       case "control_joystick":
